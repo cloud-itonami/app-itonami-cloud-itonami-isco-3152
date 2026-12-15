@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3152
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.maritimedeckoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3152")
+  (:iri-base "https://itonami.cloud/ns/maritime-deck-operations#")
+
+  (class :maritime-deck-operations/VoyagePlan
+    (:extends [:kotoba/Resource])
+    (:implements [:maritime-deck-operations/DomainGovernedArtifact])
+    (:primary-key :maritime-deck-operations/voyagePlanId)
+    (:required [:maritime-deck-operations/voyagePlanId :maritime-deck-operations/vesselName :maritime-deck-operations/departurePort :maritime-deck-operations/destinationPort :maritime-deck-operations/plannedDepartureTime :maritime-deck-operations/estimatedArrivalTime :maritime-deck-operations/fuelEstimateLitres :maritime-deck-operations/operationId])
+    (:invariant "Every state transition must pass through :intake -> :advise -> :govern -> :decide before reaching :commit.")
+    (:meaning "Primary state-graph actor orchestrating the voyage planning, position reporting, and hazard escalation pipeline."))
+
+  (class :maritime-deck-operations/PositionReport
+    (:extends [:kotoba/Resource])
+    (:implements [:maritime-deck-operations/DomainGovernedArtifact])
+    (:primary-key :maritime-deck-operations/reportId)
+    (:required [:maritime-deck-operations/reportId :maritime-deck-operations/vesselName :maritime-deck-operations/latitude :maritime-deck-operations/longitude :maritime-deck-operations/speedKnots :maritime-deck-operations/headingDegrees :maritime-deck-operations/reportTimestamp :maritime-deck-operations/voyagePlanId])
+    (:invariant "No operation may be committed without a governor verdict of :ok or explicit human approval.")
+    (:meaning "Independent governor actor enforcing hard constraints and approval gates on all deck operations."))
+
+  (class :maritime-deck-operations/NavigationalHazard
+    (:extends [:kotoba/Resource])
+    (:implements [:maritime-deck-operations/DomainGovernedArtifact])
+    (:primary-key :maritime-deck-operations/hazardId)
+    (:required [:maritime-deck-operations/hazardId :maritime-deck-operations/hazardType :maritime-deck-operations/severityLevel :maritime-deck-operations/latitude :maritime-deck-operations/longitude :maritime-deck-operations/detectedAt :maritime-deck-operations/isResolved :maritime-deck-operations/voyagePlanId])
+    (:invariant "Advisor output must be produced before the governor stage is invoked.")
+    (:meaning "Advisory actor providing navigational recommendations and risk assessments before governor evaluation."))
+
+  (class :maritime-deck-operations/PortArrivalLogistics
+    (:extends [:kotoba/Resource])
+    (:implements [:maritime-deck-operations/DomainGovernedArtifact])
+    (:primary-key :maritime-deck-operations/logisticsId)
+    (:required [:maritime-deck-operations/logisticsId :maritime-deck-operations/vesselName :maritime-deck-operations/targetPort :maritime-deck-operations/expectedArrivalTime :maritime-deck-operations/berthRequested :maritime-deck-operations/pilotageRequired :maritime-deck-operations/customsCleared :maritime-deck-operations/voyagePlanId])
+    (:invariant "All committed operations are immutable once written; no mutation after commit.")
+    (:meaning "Persistent store for deck operation records and audit ledger entries."))
+
+  (class :maritime-deck-operations/DeckGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:maritime-deck-operations/DomainGovernedArtifact])
+    (:primary-key :maritime-deck-operations/policyId)
+    (:required [:maritime-deck-operations/policyId :maritime-deck-operations/policyName :maritime-deck-operations/maxHazardSeverity :maritime-deck-operations/maxVoyageDurationHours :maritime-deck-operations/requiresApprovalAbove :maritime-deck-operations/isActive :maritime-deck-operations/lastModifiedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Governor policy record defining permitted operations and hard constraints for the deck coordination actor."))
+
+  (class :maritime-deck-operations/DeckOperationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:maritime-deck-operations/DomainGovernedArtifact])
+    (:primary-key :maritime-deck-operations/operationId)
+    (:required [:maritime-deck-operations/operationId :maritime-deck-operations/operationType :maritime-deck-operations/decidedBy :maritime-deck-operations/governorVerdict :maritime-deck-operations/committedAt :maritime-deck-operations/isEscalated :maritime-deck-operations/policyId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable audit-ledger entry recording a committed deck operation decision within the governor-gated actor pipeline."))
+
+  (relation :maritime-deck-operations/voyagePlanHasPositionReports
+    (:from :maritime-deck-operations/VoyagePlan)
+    (:to :maritime-deck-operations/PositionReport)
+    (:foreign-key :maritime-deck-operations/voyagePlanId))
+
+  (relation :maritime-deck-operations/voyagePlanEncountersHazard
+    (:from :maritime-deck-operations/VoyagePlan)
+    (:to :maritime-deck-operations/NavigationalHazard)
+    (:foreign-key :maritime-deck-operations/voyagePlanId))
+
+  (relation :maritime-deck-operations/voyagePlanArrivesAtPort
+    (:from :maritime-deck-operations/VoyagePlan)
+    (:to :maritime-deck-operations/PortArrivalLogistics)
+    (:foreign-key :maritime-deck-operations/voyagePlanId))
+
+  (relation :maritime-deck-operations/deckGovernorPolicyGovernsOperation
+    (:from :maritime-deck-operations/DeckGovernorPolicy)
+    (:to :maritime-deck-operations/DeckOperationRecord)
+    (:foreign-key :maritime-deck-operations/policyId))
+
+  (relation :maritime-deck-operations/deckOperationRecordReferencesVoyage
+    (:from :maritime-deck-operations/DeckOperationRecord)
+    (:to :maritime-deck-operations/VoyagePlan)
+    (:foreign-key :maritime-deck-operations/operationId))
+
+  (action :maritime-deck-operations/approve-voyage-plan
+    (:target :maritime-deck-operations/VoyagePlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Governor-gated action to approve a voyage plan, transitioning it from draft to active status."))
+
+  (action :maritime-deck-operations/escalate-navigational-hazard
+    (:target :maritime-deck-operations/NavigationalHazard)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalate a navigational hazard to human-in-the-loop review when severity exceeds the governor threshold."))
+
+  (action :maritime-deck-operations/submit-position-report
+    (:target :maritime-deck-operations/PositionReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new position report from the deck officer and trigger governor validation."))
+
+  (action :maritime-deck-operations/request-port-berth
+    (:target :maritime-deck-operations/PortArrivalLogistics)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a berth request for an upcoming port arrival, coordinating with port authorities."))
+
+  (action :maritime-deck-operations/commit-deck-operation
+    (:target :maritime-deck-operations/DeckOperationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commit a deck operation decision to the audit ledger after passing governor validation."))
+
+)
