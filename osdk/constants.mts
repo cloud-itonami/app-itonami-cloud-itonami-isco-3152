@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3152" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-315-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.maritimedeckoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3152" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3152" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Ships' Deck Coordination Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governor-gated ontology for ISCO-08 3152 (Ships' Deck Officers and Pilots) covering voyage planning, position reporting, hazard escalation, and port-arrival logistics coordination." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/maritime-deck-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3152 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3152: cloud-itonami-isco-3152" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3152ToRepositoryAnchor",
+    "fromObject": "Isco3152SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3152ToCanonicalParent",
+    "fromObject": "Isco3152SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3152-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "VoyagePlan": "voyagePlanId",
-  "PositionReport": "reportId",
-  "NavigationalHazard": "hazardId",
-  "PortArrivalLogistics": "logisticsId",
-  "DeckGovernorPolicy": "policyId",
-  "DeckOperationRecord": "operationId"
+  "Isco3152SchemeEntry": "schemeEntryId",
+  "Isco3152ConceptNode": "conceptNodeId",
+  "Isco3152CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3152Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "approve-voyage-plan": {
-    "objectType": "VoyagePlan",
-    "primaryKey": "voyagePlanId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3152SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "escalate-navigational-hazard": {
-    "objectType": "NavigationalHazard",
-    "primaryKey": "hazardId"
+  "register-concept-node": {
+    "objectType": "Isco3152ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "submit-position-report": {
-    "objectType": "PositionReport",
-    "primaryKey": "reportId"
-  },
-  "request-port-berth": {
-    "objectType": "PortArrivalLogistics",
-    "primaryKey": "logisticsId"
-  },
-  "commit-deck-operation": {
-    "objectType": "DeckOperationRecord",
-    "primaryKey": "operationId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3152CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

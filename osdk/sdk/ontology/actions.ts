@@ -1,5 +1,3 @@
-export { approveVoyagePlan } from './actions/approveVoyagePlan.js';
-export { commitDeckOperation } from './actions/commitDeckOperation.js';
-export { escalateNavigationalHazard } from './actions/escalateNavigationalHazard.js';
-export { requestPortBerth } from './actions/requestPortBerth.js';
-export { submitPositionReport } from './actions/submitPositionReport.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
