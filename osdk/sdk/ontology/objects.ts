@@ -1,6 +1,6 @@
-export { DeckGovernorPolicy } from './objects/DeckGovernorPolicy.js';
-export { DeckOperationRecord } from './objects/DeckOperationRecord.js';
-export { NavigationalHazard } from './objects/NavigationalHazard.js';
-export { PortArrivalLogistics } from './objects/PortArrivalLogistics.js';
-export { PositionReport } from './objects/PositionReport.js';
-export { VoyagePlan } from './objects/VoyagePlan.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco3152ConceptNode } from './objects/Isco3152ConceptNode.js';
+export { Isco3152CrosswalkEdge } from './objects/Isco3152CrosswalkEdge.js';
+export { Isco3152Receipt } from './objects/Isco3152Receipt.js';
+export { Isco3152SchemeEntry } from './objects/Isco3152SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

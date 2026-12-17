@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DeckOperationRecord } from './DeckOperationRecord.js';
+import type { Isco3152SchemeEntry } from './Isco3152SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DeckGovernorPolicy {
+export namespace Isco3152Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastModifiedAt'
-    | 'maxHazardSeverity'
-    | 'maxVoyageDurationHours'
-    | 'policyId'
-    | 'policyName'
-    | 'requiresApprovalAbove'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governedOperations: DeckOperationRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3152SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +70,39 @@ export namespace DeckGovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MaxHazardSeverity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly maxHazardSeverity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxVoyageDurationHours'
+     *   display name: 'RootCid'
      */
-    readonly maxVoyageDurationHours: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly policyId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyName'
+     *   display name: 'StorageBackend'
      */
-    readonly policyName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RequiresApprovalAbove'
-     */
-    readonly requiresApprovalAbove: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace DeckGovernorPolicy {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DeckGovernorPolicy, DeckGovernorPolicy.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3152Receipt, Isco3152Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeckGovernorPolicy.Props = keyof DeckGovernorPolicy.Props,
-  > = $Osdk.Instance<DeckGovernorPolicy, OPTIONS, K>;
+    K extends keyof Isco3152Receipt.Props = keyof Isco3152Receipt.Props,
+  > = $Osdk.Instance<Isco3152Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeckGovernorPolicy.Props = keyof DeckGovernorPolicy.Props,
+    K extends keyof Isco3152Receipt.Props = keyof Isco3152Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DeckGovernorPolicy extends $ObjectTypeDefinition {
+export interface Isco3152Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DeckGovernorPolicy';
-  primaryKeyApiName: 'policyId';
+  apiName: 'Isco3152Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DeckGovernorPolicy.ObjectSet;
-    props: DeckGovernorPolicy.Props;
-    linksType: DeckGovernorPolicy.Links;
-    strictProps: DeckGovernorPolicy.StrictProps;
-    requiredProps: 'policyId';
-    apiName: 'DeckGovernorPolicy';
-    description: 'Governor policy record defining permitted operations and hard constraints for the deck coordination actor.';
-    displayName: 'Deck Governor Policy';
+    objectSet: Isco3152Receipt.ObjectSet;
+    props: Isco3152Receipt.Props;
+    linksType: Isco3152Receipt.Links;
+    strictProps: Isco3152Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3152Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3152.';
+    displayName: 'ISCO-3152 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface DeckGovernorPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedOperations: $ObjectMetadata.Link<DeckOperationRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3152SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'policyId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +205,39 @@ export interface DeckGovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'ReceiptId'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxHazardSeverity'
+       *   display name: 'RepositoryAnchorId'
        */
-      maxHazardSeverity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxVoyageDurationHours'
+       *   display name: 'RootCid'
        */
-      maxVoyageDurationHours: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'SchemeEntryId'
        */
-      policyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyName'
+       *   display name: 'StorageBackend'
        */
-      policyName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RequiresApprovalAbove'
-       */
-      requiresApprovalAbove: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface DeckGovernorPolicy extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.DeckGovernorPolicy';
+    rid: 'ri.Isco3152Receipt';
     status: 'ACTIVE';
-    titleProperty: 'policyId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DeckGovernorPolicy = {
+export const Isco3152Receipt = {
   type: 'object',
-  apiName: 'DeckGovernorPolicy',
+  apiName: 'Isco3152Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'policyId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DeckGovernorPolicy',
+    rid: 'ri.Isco3152Receipt',
   },
-} satisfies DeckGovernorPolicy & { internalDoNotUseMetadata: { rid: string } } as DeckGovernorPolicy;
+} satisfies Isco3152Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3152Receipt;
